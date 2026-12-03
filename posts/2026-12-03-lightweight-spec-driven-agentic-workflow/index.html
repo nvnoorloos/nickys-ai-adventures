@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en" data-theme="fashion-noir"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v5.18.0"><title>Lightweight by Design: A Spec-Driven AI Workflow That Scales Across the Enterprise | Nicky&#39;s AI Adventures</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/nickys-ai-adventures/_astro/2026-03-03-openclaw-dev-command.ByBRUnw4.css"></head> <body> <main>  <article class="post-shell"> <a class="back-home" href="/nickys-ai-adventures" aria-label="Back to Nicky's AI Adventures homepage">
+← Back to Nicky’s AI Adventures
+</a> <h1>Lightweight by Design: A Spec-Driven AI Workflow That Scales Across the Enterprise</h1> <p class="meta">Published on 2026-12-03</p> <link rel="stylesheet" href="/nickys-ai-adventures/posts/2026-12-03-lightweight-spec-driven-agentic-workflow/workflow.css">
+<p>Spec-driven development is one of the best ideas in AI-assisted engineering: <strong>agree on what you are building before an agent builds it</strong>.</p>
+<p>Making that work for one developer is easy. Making it work for <strong>a whole engineering organisation</strong> is a different challenge. Imagine teams building Java APIs, React frontends, Terraform modules, pipelines and Kubernetes manifests, some working in VS Code and some in a terminal. Whatever you roll out has to fit all of them.</p>
+<p>So I designed and built an agentic workflow for the company I work for: <strong>lightweight, spec-driven, and built to scale across the enterprise</strong>.</p>
+<p><em>Note: this is my personal blog. The repositories, stacks and features in the examples below are fictional and only illustrate the workflow.</em></p>
+<blockquote>
+<p><strong>Side note:</strong> I tried existing approaches first, such as spec-kit, Get Shit Done and Kiro. Lots of inspiration, but for an enterprise rollout they felt too heavy: extra tooling to install, several documents per feature, and the same ceremony for every change.</p>
+</blockquote>
+<h2 id="what-it-is">What it is</h2>
+<p>A plugin of <strong>plain Markdown files</strong>: five custom agents, a handful of skills and a few small Python scripts. No npm package, no MCP server, no extra CLI. It needs <code>git</code>, <code>gh</code> and <code>python3</code>, and runs in GitHub Copilot (VS Code and CLI) and Claude Code from the same files.</p>
+<h2 id="match-the-process-to-the-work">Match the process to the work</h2>
+<p>Not every request deserves a spec. Not every request should skip one.</p>
+<figure class="aw-fig aw-router">
+<figcaption class="aw-cap"><b>Fig. 01</b> One entry point, three lanes</figcaption>
+<div class="aw-router__grid">
+<div class="aw-router__source"><span class="aw-kicker">Incoming</span><strong>Your request</strong><span class="aw-muted">a question, a bug, a feature, an infra change</span></div>
+<div class="aw-lanes">
+<div class="aw-lane aw-lane--1">
+<div class="aw-lane__tag"><span class="aw-lane__no">A</span>Question</div>
+<div class="aw-track"><span class="aw-stop">look it up</span><span class="aw-stop">answer</span></div>
+<div class="aw-lane__end">Answered<small>no agent, no ceremony</small></div>
+</div>
+<div class="aw-lane aw-lane--2">
+<div class="aw-lane__tag"><span class="aw-lane__no">B</span>Small fix or feature</div>
+<div class="aw-track"><span class="aw-stop aw-stop--key">/change</span><span class="aw-stop">failing test</span><span class="aw-stop">fix</span><span class="aw-stop">review</span></div>
+<div class="aw-lane__end">Pull request<small>minutes, test first</small></div>
+</div>
+<div class="aw-lane aw-lane--3">
+<div class="aw-lane__tag"><span class="aw-lane__no">C</span>Feature</div>
+<div class="aw-track"><span class="aw-stop aw-stop--key">Planner</span><span class="aw-stop">spec PR</span><span class="aw-stop aw-stop--session">new session</span><span class="aw-stop aw-stop--key">Implementer</span></div>
+<div class="aw-lane__end">Verified &#x26; shipped<small>every criterion proven</small></div>
+</div>
+</div>
+</div>
+<div class="aw-router__note"><span>/change escalates to the Planner when the work is too big</span><span>each repository decides what "too big" means</span></div>
+</figure>
+<ul>
+<li><strong>A question</strong> gets a direct answer.</li>
+<li><strong>A small fix or feature</strong> goes through <code>/change</code>: a failing test first, the smallest change, validation, an independent review, a pull request.</li>
+<li><strong>A feature</strong> goes to the <strong>Feature Planner</strong>, which writes a spec. A <em>new session</em> with the <strong>Feature Implementer</strong> builds it.</li>
+</ul>
+<p><code>/change</code> has a size gate: more than one shippable outcome, a product decision, or something on the repository’s own escalate list (IAM changes in Terraform, a database migration in an API) and it proposes the Planner instead. <strong>Ceremony scales with risk.</strong></p>
+<h2 id="one-spec-two-audiences">One spec, two audiences</h2>
+<p>The Planner investigates the repository, then interviews you. Its rule: <strong>facts are the agent’s job, decisions are yours</strong>. It never asks what the code can answer, and never silently assumes what it should ask.</p>
+<p>The result is <strong>one Markdown document</strong>, not a folder of them:</p>
+<figure class="aw-fig aw-spec">
+<figcaption class="aw-cap"><b>Fig. 02</b> Anatomy of a spec (fictional example)</figcaption>
+<div class="aw-spec__paper">
+<div class="aw-spec__file"><span>docs/features/late-fees.md</span><span>one file per feature</span></div>
+<div class="aw-spec__title"># Late fees</div>
+<div class="aw-spec__zone aw-spec__zone--human">
+<div class="aw-spec__zone-label"><b>For your reviewer</b><span>judged in minutes</span></div>
+<div class="aw-spec__row"><code>Outcome</code><span>The change in one sentence, plus scope and non-goals.</span></div>
+<div class="aw-spec__row"><code>Behavior</code><span>Who does what, and what they see.</span></div>
+<div class="aw-spec__row"><code>Risks</code><span>Up to four, each with its mitigation.</span></div>
+</div>
+<div class="aw-spec__tear"><span>everything below is for a fresh agent</span></div>
+<div class="aw-spec__zone">
+<div class="aw-spec__zone-label"><b>For the implementer</b><span>spec + repo is all it needs</span></div>
+<div class="aw-spec__row"><code>Acceptance criteria</code><span>Testable behaviour in EARS form, including failure cases.</span></div>
+<div class="aw-spec__row"><code>Decisions</code><span>Each with its rationale and the rejected alternative.</span></div>
+<div class="aw-spec__row"><code>Plan</code><span>Verifiable outcomes as checkboxes.</span></div>
+<div class="aw-spec__row"><code>Boundaries</code><span>Always · Ask first · Never.</span></div>
+<div class="aw-spec__row"><code>Validation</code><span>How every criterion is proven.</span></div>
+</div>
+</div>
+</figure>
+<p>Two “cold reads” by a read-only Researcher agent check the draft: could a reviewer judge it, and could a fresh agent build it? Then the spec goes up as a <strong>pull request</strong>. Approval is a merge.</p>
+<h2 id="build-it-prove-it">Build it, prove it</h2>
+<p>The Implementer <strong>always starts in a new session</strong>. If it needs the planning conversation, the spec was not good enough.</p>
+<figure class="aw-fig aw-loop">
+<figcaption class="aw-cap"><b>Fig. 03</b> The Implementer, from preflight to ship</figcaption>
+<div class="aw-loop__track">
+<div class="aw-node"><strong>Preflight<small>Implementer</small></strong><span>Baseline checks and drift since the spec was written.</span></div>
+<div class="aw-loop__repeat">
+<div class="aw-node"><strong>Tests, then code<small>Worker</small></strong><span>Failing tests first, then the smallest change that passes.</span></div>
+<div class="aw-node"><strong>Check<small>Implementer</small></strong><span>Runs the affected checks itself. Reports are claims, not evidence.</span></div>
+<div class="aw-node aw-node--tick"><strong>Tick the step<small>spec</small></strong><span>The spec always shows the true state of the work.</span></div>
+</div>
+<div class="aw-node"><strong>Review<small>Verifier</small></strong><span>A different model family reviews the diff in a fresh context.</span></div>
+<div class="aw-node aw-node--ship"><strong>Ship<small>after you confirm</small></strong><span>Evidence per criterion, a pull request linking the spec.</span></div>
+</div>
+</figure>
+<p>What makes the result trustworthy:</p>
+<ul>
+<li><strong>The writer never approves its own work.</strong> In Copilot the Worker runs on GPT and the Verifier on Claude. Different model families, different blind spots.</li>
+<li><strong>The spec is the checkpoint.</strong> Session hit a limit? A new one picks up the unfinished spec at its next step.</li>
+<li><strong>No fake greens.</strong> A pass from weakened or skipped tests is rejected, and a check that could not run is never counted as passed.</li>
+</ul>
+<h2 id="built-to-scale-across-teams">Built to scale across teams</h2>
+<p>This is where <em>lightweight</em> pays off. The plugin knows <strong>how we work</strong>. Each repository says <strong>how things are done here</strong>, through a small profile and optional <strong>capability skills</strong> (<code>validate</code>, <code>deploy</code>, <code>setup-local-environment</code> and a few more). <code>/onboard</code> detects the stack, asks a few questions and writes them, ready for a pull request. Picture six fictional teams:</p>
+<figure class="aw-fig aw-teams">
+<figcaption class="aw-cap"><b>Fig. 04</b> Same process, a different "how" per repository (fictional teams)</figcaption>
+<div class="aw-sockets__profile"><strong>One plugin · one version · every team</strong><code>lanes · spec · review · proof</code></div>
+<div class="aw-sockets__grid">
+<div class="aw-socket aw-socket--team"><code>orders-api</code><span>Java service with database migrations.</span><small>mvn -B verify</small></div>
+<div class="aw-socket aw-socket--team"><code>web-portal</code><span>React frontend, screenshots in every PR.</span><small>npm test · lint · build</small></div>
+<div class="aw-socket aw-socket--team"><code>platform-infra</code><span>Terraform. IAM changes always go to the Planner.</span><small>fmt · validate · tflint</small></div>
+<div class="aw-socket aw-socket--team"><code>ci-templates</code><span>Shared GitHub Actions workflows.</span><small>actionlint</small></div>
+<div class="aw-socket aw-socket--team"><code>cluster-config</code><span>Kubernetes manifests, deployed with Helm.</span><small>helm lint · kubeconform</small></div>
+<div class="aw-socket aw-socket--team"><code>data-jobs</code><span>Python batch jobs.</span><small>ruff · mypy · pytest</small></div>
+</div>
+</figure>
+<p>On top of that:</p>
+<ul>
+<li><strong>No rollout per person:</strong> it is switched on for every developer through the enterprise settings.</li>
+<li><strong>One update, every team:</strong> versioned releases, and <code>/onboard upgrade</code> migrates a repository’s files safely.</li>
+<li><strong>One quality bar:</strong> no profile can weaken who reviews or what counts as proof.</li>
+<li><strong>It learns:</strong> <code>/reflect</code> turns your corrections into reviewed edits of the repository’s instructions. No hidden memory store.</li>
+</ul>
+<h2 id="measured-not-felt">Measured, not felt</h2>
+<p>I benchmark every change to the workflow: the real agents run on a small fictional sample app, a simulated user answers their questions, and hidden acceptance tests plus an LLM judge score the result.</p>
+<figure class="aw-fig aw-stats">
+<figcaption class="aw-cap"><b>Fig. 05</b> Latest benchmark run, implementation phase</figcaption>
+<div class="aw-stats__grid">
+<div class="aw-stat aw-stat--hero"><b>100<em>%</em></b><span>hidden acceptance tests passed</span></div>
+<div class="aw-stat aw-stat--hero"><b>98<em>%</em></b><span>overall quality score</span></div>
+<div class="aw-stat"><b>6.6<em>min</em></b><span>from spec to verified implementation</span></div>
+<div class="aw-stat"><b>0</b><span>nudges needed from the user</span></div>
+</div>
+</figure>
+<h2 id="why-lightweight-is-what-makes-it-scale">Why lightweight is what makes it scale</h2>
+<figure class="aw-fig aw-ups">
+<figcaption class="aw-cap"><b>Fig. 06</b> The ups</figcaption>
+<div class="aw-ups__grid">
+<div class="aw-up"><i>01</i><strong>Nothing to roll out</strong><span>Markdown agents and skills. No extra CLI.</span></div>
+<div class="aw-up"><i>02</i><strong>One document per feature</strong><span>Human overview on top, agent detail below.</span></div>
+<div class="aw-up"><i>03</i><strong>Ceremony that scales</strong><span>An answer, a /change or a spec.</span></div>
+<div class="aw-up"><i>04</i><strong>Software and infra alike</strong><span>Each repository plugs in its own checks.</span></div>
+<div class="aw-up"><i>05</i><strong>Proof over promises</strong><span>Test first, evidence for every criterion.</span></div>
+<div class="aw-up"><i>06</i><strong>One update, every team</strong><span>Versioned, upgradable, one quality bar.</span></div>
+</div>
+</figure>
+<h2 id="my-thoughts">My thoughts?</h2>
+<p>Scaling spec-driven development does not need a framework bigger than the features you build. In my experience it is the opposite: the less there is to install, learn and maintain, the further it spreads.</p>
+<p>Pick the right lane, write one document a human can judge and an agent can build from, prove every criterion, and let a different model check the work. Everything else belongs in the repository.</p>
+<p>Lightweight turned out not to be the compromise. It turned out to be what makes it scale!</p>
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://code.visualstudio.com/docs/copilot/customization/custom-agents" target="_blank" rel="noopener noreferrer">Custom agents in VS Code</a></li>
+<li><a href="https://code.visualstudio.com/docs/copilot/customization/agent-skills" target="_blank" rel="noopener noreferrer">Agent skills in VS Code</a></li>
+<li><a href="https://code.claude.com/docs/en/plugins" target="_blank" rel="noopener noreferrer">Claude Code plugins</a></li>
+<li><a href="https://alistairmavin.com/ears/" target="_blank" rel="noopener noreferrer">EARS: the Easy Approach to Requirements Syntax</a></li>
+</ul> </article>  <footer>Built with Astro • Fueled by AI, curiosity, and coffee.</footer> </main> <script>
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        textarea.remove();
+        return copied;
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+
+        return fallbackCopy(text);
+      }
+
+      function setupCodeCopyButtons() {
+        const codeBlocks = document.querySelectorAll('.post-shell pre');
+
+        codeBlocks.forEach((pre) => {
+          if (pre.dataset.copyReady === 'true') {
+            return;
+          }
+
+          pre.dataset.copyReady = 'true';
+
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'copy-code-btn';
+          button.textContent = 'Copy';
+          button.setAttribute('aria-label', 'Copy code block');
+
+          button.addEventListener('click', async () => {
+            const code = pre.querySelector('code');
+            const textToCopy = (code ? code.textContent : pre.textContent) || '';
+
+            if (!textToCopy.trim()) {
+              return;
+            }
+
+            const defaultText = 'Copy';
+
+            try {
+              await copyText(textToCopy);
+              button.textContent = 'Copied';
+            } catch {
+              button.textContent = 'Ctrl+C';
+            }
+
+            window.setTimeout(() => {
+              button.textContent = defaultText;
+            }, 1200);
+          });
+
+          pre.appendChild(button);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupCodeCopyButtons, { once: true });
+      } else {
+        setupCodeCopyButtons();
+      }
+    </script> </body> </html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en" data-theme="fashion-noir"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v5.18.0"><title>Moss Moves House: From OpenClaw to Hermes Agent | Nicky&#39;s AI Adventures</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/nickys-ai-adventures/_astro/2026-03-03-openclaw-dev-command.ByBRUnw4.css"></head> <body> <main>  <article class="post-shell"> <a class="back-home" href="/nickys-ai-adventures" aria-label="Back to Nicky's AI Adventures homepage">
+← Back to Nicky’s AI Adventures
+</a> <h1>Moss Moves House: From OpenClaw to Hermes Agent</h1> <p class="meta">Published on 2026-08-25</p> <p>I had an AI assistant running in OpenClaw for a while. It was fun, useful, and it taught me a lot about agent workflows in Telegram.</p>
+<p>But my assistant — <strong>Moss</strong>, the tiny explorer mouse — needed a bigger workshop.</p>
+<p>So I moved her to <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">Hermes Agent</a>.</p>
+<p>This is not an “OpenClaw bad, Hermes good” post. OpenClaw already has plenty of the pieces you want in an agent setup, including model routing and fallbacks. My own OpenClaw experiments with Telegram commands, scoped project access, progress updates, and a separate review pass were genuinely useful.</p>
+<p>The reason I moved is simpler: Hermes gave me a stronger foundation for the two things I care about most in a long-running agent: <strong>memory that stays useful</strong> and <strong>skills that compound over time</strong>.</p>
+<img class="hero-gif" src="/nickys-ai-adventures/posts/2026-08-25-from-openclaw-to-hermes-agent/images/01-moss-hermes-home.png" alt="Moss the explorer mouse in her new Hermes Agent workshop">
+<h2 id="the-problem-with-remember-everything">The problem with “remember everything”</h2>
+<p>Most agent memory demos go something like this:</p>
+<blockquote>
+<p>“Look! The bot remembered a thing from three weeks ago!”</p>
+</blockquote>
+<p>Cool. But that is not automatically helpful.</p>
+<p>An assistant that stores every chat, stale workaround, random thought, and temporary project state eventually becomes a very confident junk drawer. It may remember <em>something</em> — just not necessarily the right thing.</p>
+<p>Hermes gives me a clean separation between a few different layers:</p>
+<ul>
+<li><strong>Agent identity:</strong> a small <code>SOUL.md</code> file defines Moss’ tone and boundaries.</li>
+<li><strong>Stable preferences:</strong> compact Hermes memory for things that should always be true.</li>
+<li><strong>Changing context:</strong> Hindsight for meaningful current information that can age or be superseded.</li>
+<li><strong>Technical source of truth:</strong> config files, skills, project docs, and live systems — not conversational memory.</li>
+</ul>
+<p>That last layer is the boring-but-important one. A port number or an old install error is not a personality trait. Put it in the system that actually owns it.</p>
+<h2 id="memory-needs-a-timestamp-not-just-a-vector">Memory needs a timestamp, not just a vector</h2>
+<p>For longer-running context I use <a href="https://github.com/vectorize-io/hindsight" target="_blank" rel="noopener noreferrer">Hindsight</a> behind Hermes.</p>
+<p>The useful trick is not just semantic search. It is storing context with a domain and a time layer:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>domain:personal</span></span>
+<span class="line"><span>temporal:stable</span></span></code></pre>
+<p>or:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>domain:personal</span></span>
+<span class="line"><span>temporal:current</span></span></code></pre>
+<p>That lets the agent treat “this is a durable preference” differently from “this was true on a particular date.”</p>
+<p>When something changes, I can add a dated replacement instead of letting an old fact quietly pretend it is still current. It is a small design decision, but it makes an agent feel less like it is hallucinating from its own archive.</p>
+<p>The Hindsight API stays private on the homeserver too. Memory is useful; publishing a personal-memory endpoint on the LAN is not.</p>
+<h2 id="skills-are-the-part-that-made-me-move">Skills are the part that made me move</h2>
+<p>Hermes has skills: small Markdown playbooks that load when a task matches them.</p>
+<p>A skill can capture a workflow that worked once so the agent does not have to rediscover it from scratch every time. Think less “magic prompt” and more “a reliable runbook the agent can actually use.”</p>
+<p>For example, a calendar skill can encode:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>1. Read from the configured calendar.</span></span>
+<span class="line"><span>2. Ask before changing an event.</span></span>
+<span class="line"><span>3. Verify every external write by reading it back.</span></span>
+<span class="line"><span>4. Keep credentials out of chat and out of output.</span></span></code></pre>
+<p>That is already better than hoping a huge system prompt remembers those details at the right moment.</p>
+<p>What makes it especially interesting is the compounding effect. After a non-trivial task succeeds, Hermes can turn the useful procedure into a reusable skill. The next similar task starts with the lessons from the previous one: commands, pitfalls, validation steps, and project conventions.</p>
+<img src="/nickys-ai-adventures/posts/2026-08-25-from-openclaw-to-hermes-agent/images/02-moss-memory-skills.png" alt="Moss the mouse organising memory layers and reusable skills in a workshop">
+<p>That is the kind of “self-improvement” I actually want from an agent. Not an opaque model changing itself in the background — a visible, editable playbook getting better after real work.</p>
+<h2 id="what-i-brought-with-me-from-openclaw">What I brought with me from OpenClaw</h2>
+<p>The migration was not a reset button. I brought the useful ideas along:</p>
+<ul>
+<li>progress updates for long-running work</li>
+<li>strict input contracts</li>
+<li>scoped filesystem access</li>
+<li>review before declaring work finished</li>
+<li>clear separation between a plan and an actual verified result</li>
+</ul>
+<p>Those are workflow principles, not framework features.</p>
+<p>Hermes just gives me more native structure around them: messaging, cron, toolsets, memory providers, skills, a dashboard, and a provider-agnostic runtime. I spend less time wiring up the surrounding platform and more time making Moss useful.</p>
+<h2 id="my-thoughts">My thoughts?</h2>
+<p>I do not need an agent that remembers everything or claims it can do everything.</p>
+<p>I want one that has a clear identity, stores the right things in the right place, learns reusable procedures from real work, and runs on infrastructure I can inspect.</p>
+<p>For Moss, Hermes feels like a better house: more shelves, better labels, and fewer mysterious cables behind the desk.</p>
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">Hermes Agent on GitHub</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener noreferrer">Hermes Agent documentation</a></li>
+<li><a href="https://github.com/vectorize-io/hindsight" target="_blank" rel="noopener noreferrer">Hindsight on GitHub</a></li>
+<li><a href="https://mise.jdx.dev/" target="_blank" rel="noopener noreferrer">Mise</a></li>
+</ul> </article>  <footer>Built with Astro • Fueled by AI, curiosity, and coffee.</footer> </main> <script>
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        textarea.remove();
+        return copied;
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+
+        return fallbackCopy(text);
+      }
+
+      function setupCodeCopyButtons() {
+        const codeBlocks = document.querySelectorAll('.post-shell pre');
+
+        codeBlocks.forEach((pre) => {
+          if (pre.dataset.copyReady === 'true') {
+            return;
+          }
+
+          pre.dataset.copyReady = 'true';
+
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'copy-code-btn';
+          button.textContent = 'Copy';
+          button.setAttribute('aria-label', 'Copy code block');
+
+          button.addEventListener('click', async () => {
+            const code = pre.querySelector('code');
+            const textToCopy = (code ? code.textContent : pre.textContent) || '';
+
+            if (!textToCopy.trim()) {
+              return;
+            }
+
+            const defaultText = 'Copy';
+
+            try {
+              await copyText(textToCopy);
+              button.textContent = 'Copied';
+            } catch {
+              button.textContent = 'Ctrl+C';
+            }
+
+            window.setTimeout(() => {
+              button.textContent = defaultText;
+            }, 1200);
+          });
+
+          pre.appendChild(button);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupCodeCopyButtons, { once: true });
+      } else {
+        setupCodeCopyButtons();
+      }
+    </script> </body> </html>

@@ -1,0 +1,813 @@
+/* Visuals for "I Tested Every Spec-Driven AI Framework. Then I Built a Lighter One." */
+
+.post-shell .aw-fig {
+  --aw-accent: var(--fashion-2);
+  --aw-accent-soft: color-mix(in srgb, var(--fashion-2) 16%, transparent);
+  --aw-line: color-mix(in srgb, var(--fashion-2) 38%, transparent);
+  --aw-hair: color-mix(in srgb, var(--fashion-3) 16%, transparent);
+  --aw-ink: var(--text-strong);
+  --aw-body: var(--text-body);
+  --aw-dim: var(--text-subtle);
+  --aw-pass: color-mix(in srgb, #9cc3a0 82%, var(--fashion-3));
+  --aw-pass-soft: color-mix(in srgb, #9cc3a0 14%, transparent);
+  --aw-panel: color-mix(in srgb, var(--surface) 86%, transparent);
+  --aw-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --aw-display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+  --aw-serif: 'Source Serif 4', Georgia, serif;
+
+  position: relative;
+  margin: 2rem 0 2.2rem;
+  padding: 2.4rem 1.4rem 1.4rem;
+  border: 1px solid var(--aw-line);
+  border-radius: 16px;
+  background-color: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  background-image:
+    radial-gradient(circle at 100% 0%, var(--aw-accent-soft), transparent 45%),
+    linear-gradient(color-mix(in srgb, var(--fashion-2) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--fashion-2) 6%, transparent) 1px, transparent 1px);
+  background-size: auto, 22px 22px, 22px 22px;
+  box-shadow: 0 18px 36px color-mix(in srgb, black 30%, transparent);
+  color: var(--aw-body);
+  font-family: var(--aw-display);
+  overflow: hidden;
+}
+
+.post-shell .aw-cap {
+  position: absolute;
+  top: 0.75rem;
+  left: 1.4rem;
+  right: 1.4rem;
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  font-family: var(--aw-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aw-dim);
+}
+
+.post-shell .aw-cap b {
+  color: var(--aw-accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.post-shell .aw-cap::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  align-self: center;
+  background: linear-gradient(90deg, var(--aw-line), transparent);
+}
+
+.post-shell .aw-fig code {
+  font-size: 0.85em;
+}
+
+.post-shell .aw-kicker {
+  display: block;
+  font-family: var(--aw-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aw-accent);
+}
+
+.post-shell .aw-muted {
+  color: var(--aw-dim);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* ---------- Fig: router with three lanes ---------- */
+
+.post-shell .aw-router__grid {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0;
+  align-items: center;
+}
+
+.post-shell .aw-router__source {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 0.85rem;
+  border: 1px solid var(--aw-accent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fashion-1) 30%, var(--surface));
+  box-shadow: 0 0 0 4px var(--aw-accent-soft), 0 0 28px var(--aw-accent-soft);
+}
+
+.post-shell .aw-router__source strong {
+  color: var(--aw-ink);
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.post-shell .aw-lanes {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  margin-left: 1.3rem;
+  padding: 0.4rem 0 0.4rem 1.3rem;
+  border-left: 1px solid var(--aw-line);
+}
+
+.post-shell .aw-lanes::before {
+  content: '';
+  position: absolute;
+  left: -1.3rem;
+  top: 50%;
+  width: 1.3rem;
+  height: 1px;
+  background: var(--aw-line);
+}
+
+.post-shell .aw-lane {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.6rem 1fr 8.4rem;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.post-shell .aw-lane::before {
+  content: '';
+  position: absolute;
+  left: -1.3rem;
+  top: 50%;
+  width: 1.3rem;
+  height: 1px;
+  background: var(--aw-line);
+}
+
+.post-shell .aw-lane__tag {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--aw-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.post-shell .aw-lane__no {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  border: 1px solid var(--aw-accent);
+  color: var(--aw-accent);
+  font-family: var(--aw-mono);
+  font-size: 0.72rem;
+}
+
+.post-shell .aw-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.2rem;
+}
+
+.post-shell .aw-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--aw-line);
+}
+
+.post-shell .aw-track::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--aw-accent);
+  box-shadow: 0 0 12px var(--aw-accent);
+  animation: aw-travel 5s linear infinite;
+  z-index: 0;
+}
+
+.post-shell .aw-lane--2 .aw-track::after {
+  animation-delay: 1.4s;
+}
+
+.post-shell .aw-lane--3 .aw-track::after {
+  animation-delay: 2.8s;
+}
+
+.post-shell .aw-stop {
+  position: relative;
+  z-index: 1;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--aw-hair);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--aw-body);
+  font-family: var(--aw-mono);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.post-shell .aw-stop--key {
+  border-color: var(--aw-accent);
+  color: var(--aw-ink);
+  background: color-mix(in srgb, var(--fashion-1) 28%, var(--surface));
+}
+
+.post-shell .aw-stop--session {
+  border-style: dashed;
+  color: var(--aw-accent);
+}
+
+.post-shell .aw-lane__end {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--aw-pass) 45%, transparent);
+  background: var(--aw-pass-soft);
+  color: var(--aw-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.post-shell .aw-lane__end small {
+  color: var(--aw-dim);
+  font-family: var(--aw-mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+}
+
+.post-shell .aw-router__note {
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--aw-hair);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-family: var(--aw-mono);
+  font-size: 0.7rem;
+  color: var(--aw-dim);
+}
+
+.post-shell .aw-router__note span::before {
+  content: '◆ ';
+  color: var(--aw-accent);
+}
+
+@keyframes aw-travel {
+  0% { left: 0; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0; }
+}
+
+/* ---------- Fig: spec anatomy ---------- */
+
+.post-shell .aw-spec__paper {
+  position: relative;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.3rem 1.3rem 1rem;
+  border-radius: 6px 6px 12px 12px;
+  border: 1px solid var(--aw-hair);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fashion-4) 5%, var(--surface)), var(--surface));
+  box-shadow: 0 1px 0 var(--aw-hair), 8px 8px 0 -1px color-mix(in srgb, var(--fashion-1) 22%, transparent);
+}
+
+.post-shell .aw-spec__file {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+  font-family: var(--aw-mono);
+  font-size: 0.7rem;
+  color: var(--aw-dim);
+}
+
+.post-shell .aw-spec__title {
+  margin-bottom: 0.6rem;
+  color: var(--aw-ink);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.post-shell .aw-spec__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.post-shell .aw-spec__meta span {
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fashion-2) 10%, transparent);
+  font-family: var(--aw-mono);
+  font-size: 0.64rem;
+  color: var(--aw-body);
+}
+
+.post-shell .aw-spec__zone {
+  position: relative;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.post-shell .aw-spec__zone-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.post-shell .aw-spec__zone-label b {
+  color: var(--aw-accent);
+  font-family: var(--aw-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.post-shell .aw-spec__zone-label span {
+  color: var(--aw-dim);
+  font-family: var(--aw-mono);
+  font-size: 0.64rem;
+}
+
+.post-shell .aw-spec__row {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border-left: 2px solid var(--aw-line);
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+
+.post-shell .aw-spec__zone--human .aw-spec__row {
+  border-left-color: var(--aw-pass);
+}
+
+.post-shell .aw-spec__row code {
+  color: var(--aw-ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.post-shell .aw-spec__row span {
+  color: var(--aw-body);
+  font-family: var(--aw-serif);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.post-shell .aw-spec__tear {
+  position: relative;
+  margin: 1.1rem -1.3rem;
+  height: 1.2rem;
+  border-top: 2px dashed var(--aw-line);
+}
+
+.post-shell .aw-spec__tear::before {
+  content: '✂';
+  position: absolute;
+  left: 0.9rem;
+  top: -0.85rem;
+  padding: 0 0.3rem;
+  background: var(--surface);
+  color: var(--aw-accent);
+  font-size: 1rem;
+}
+
+.post-shell .aw-spec__tear span {
+  position: absolute;
+  right: 1rem;
+  top: -0.7rem;
+  padding: 0 0.45rem;
+  background: var(--surface);
+  color: var(--aw-dim);
+  font-family: var(--aw-mono);
+  font-size: 0.64rem;
+}
+
+/* ---------- Fig: implementer loop ---------- */
+
+.post-shell .aw-loop__track {
+  position: relative;
+  display: grid;
+  gap: 0.8rem;
+  padding-left: 2.6rem;
+}
+
+.post-shell .aw-loop__track::before {
+  content: '';
+  position: absolute;
+  left: 0.95rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  border-left: 1px solid var(--aw-line);
+}
+
+.post-shell .aw-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--aw-hair);
+  background: var(--aw-panel);
+}
+
+.post-shell .aw-node::before {
+  content: '';
+  position: absolute;
+  left: -2.02rem;
+  top: 1.05rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 1px solid var(--aw-accent);
+  background: var(--surface);
+}
+
+.post-shell .aw-node--ship::before {
+  border-color: var(--aw-pass);
+  background: var(--aw-pass);
+  box-shadow: 0 0 12px var(--aw-pass);
+}
+
+.post-shell .aw-node strong {
+  color: var(--aw-ink);
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.post-shell .aw-node strong small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--aw-accent);
+  font-family: var(--aw-mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.post-shell .aw-node span {
+  color: var(--aw-body);
+  font-family: var(--aw-serif);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.post-shell .aw-loop__repeat {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  padding: 2rem 0.8rem 0.8rem;
+  border: 1px dashed var(--aw-accent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--fashion-1) 12%, transparent);
+}
+
+.post-shell .aw-loop__repeat::before {
+  content: '↻  for every outcome in the plan';
+  position: absolute;
+  top: 0.55rem;
+  left: 0.9rem;
+  color: var(--aw-accent);
+  font-family: var(--aw-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-shell .aw-loop__repeat .aw-node::before {
+  left: -2.82rem;
+}
+
+.post-shell .aw-node--tick strong::before {
+  content: '☑ ';
+  color: var(--aw-pass);
+}
+
+/* ---------- Fig: capability sockets ---------- */
+
+.post-shell .aw-sockets__profile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--aw-accent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--fashion-1) 30%, var(--surface)), var(--surface));
+}
+
+.post-shell .aw-sockets__profile strong {
+  color: var(--aw-ink);
+  font-size: 1rem;
+}
+
+.post-shell .aw-sockets__profile code {
+  font-size: 0.72rem;
+}
+
+.post-shell .aw-sockets__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.post-shell .aw-socket {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 0.95rem 0.9rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--aw-hair);
+  background: var(--aw-panel);
+}
+
+.post-shell .aw-socket code {
+  justify-self: start;
+  color: var(--aw-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.post-shell .aw-socket span {
+  color: var(--aw-body);
+  font-family: var(--aw-serif);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.post-shell .aw-socket small {
+  color: var(--aw-dim);
+  font-family: var(--aw-mono);
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.post-shell .aw-socket small::before {
+  content: 'absent → ';
+  color: var(--aw-accent);
+}
+
+.post-shell .aw-socket--team small::before {
+  content: 'validate → ';
+}
+
+/* ---------- Fig: benchmark stats ---------- */
+
+.post-shell .aw-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.post-shell .aw-stat {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  padding: 1rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--aw-hair);
+  background: var(--aw-panel);
+}
+
+.post-shell .aw-stat b {
+  color: var(--aw-ink);
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.post-shell .aw-stat b em {
+  font-style: normal;
+  color: var(--aw-accent);
+  font-size: 0.55em;
+  margin-left: 0.1rem;
+}
+
+.post-shell .aw-stat span {
+  color: var(--aw-dim);
+  font-family: var(--aw-mono);
+  font-size: 0.66rem;
+  line-height: 1.4;
+}
+
+.post-shell .aw-stat--hero {
+  border-color: color-mix(in srgb, var(--aw-pass) 55%, transparent);
+  background: linear-gradient(160deg, var(--aw-pass-soft), var(--surface));
+}
+
+.post-shell .aw-stat--hero b {
+  color: var(--aw-pass);
+}
+
+/* ---------- Fig: the ups ---------- */
+
+.post-shell .aw-ups__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.post-shell .aw-up {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--aw-hair);
+  background: var(--aw-panel);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.post-shell .aw-up:hover {
+  border-color: var(--aw-accent);
+  transform: translateY(-2px);
+}
+
+.post-shell .aw-up i {
+  font-style: normal;
+  color: var(--aw-accent);
+  font-family: var(--aw-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.post-shell .aw-up strong {
+  color: var(--aw-ink);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.post-shell .aw-up span {
+  color: var(--aw-body);
+  font-family: var(--aw-serif);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ---------- Motion ---------- */
+
+@supports (animation-timeline: view()) {
+  .post-shell .aw-fig {
+    animation: aw-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@keyframes aw-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-shell .aw-fig,
+  .post-shell .aw-track::after {
+    animation: none;
+  }
+
+  .post-shell .aw-track::after {
+    display: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .post-shell .aw-lane {
+    grid-template-columns: 7.4rem 1fr;
+  }
+
+  .post-shell .aw-lane__end {
+    grid-column: 2;
+  }
+
+  .post-shell .aw-stats__grid,
+  .post-shell .aw-ups__grid,
+  .post-shell .aw-sockets__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .post-shell .aw-fig {
+    padding: 0.8rem 0.85rem 1rem;
+    border-radius: 12px;
+  }
+
+  .post-shell .aw-cap {
+    position: static;
+    margin-bottom: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .post-shell .aw-router__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .post-shell .aw-lanes {
+    margin-left: 0;
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .post-shell .aw-lanes::before,
+  .post-shell .aw-lane::before,
+  .post-shell .aw-track::before,
+  .post-shell .aw-track::after {
+    display: none;
+  }
+
+  .post-shell .aw-lane {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding: 0.8rem;
+    border-radius: 12px;
+    border: 1px solid var(--aw-hair);
+    background: var(--aw-panel);
+  }
+
+  .post-shell .aw-lane__end {
+    grid-column: 1;
+  }
+
+  .post-shell .aw-track {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .post-shell .aw-ups__grid,
+  .post-shell .aw-sockets__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-shell .aw-stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .post-shell .aw-spec__paper {
+    padding: 1rem 0.85rem 0.8rem;
+  }
+
+  .post-shell .aw-spec__tear {
+    margin: 1.1rem -0.85rem;
+  }
+
+  .post-shell .aw-spec__row,
+  .post-shell .aw-node {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .post-shell .aw-loop__track {
+    padding-left: 1.7rem;
+  }
+
+  .post-shell .aw-loop__track::before {
+    left: 0.5rem;
+  }
+
+  .post-shell .aw-node::before {
+    left: -1.52rem;
+  }
+
+  .post-shell .aw-loop__repeat {
+    padding: 2rem 0.55rem 0.55rem;
+  }
+
+  .post-shell .aw-loop__repeat .aw-node::before {
+    left: -2.07rem;
+  }
+}
